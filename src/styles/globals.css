@@ -202,3 +202,39 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
+
+/* ---- Leaflet dark theme override ----
+   Los controles de Leaflet vienen con estilos inline claros por defecto;
+   no se pueden tocar con clases de Tailwind porque el propio Leaflet
+   inyecta este markup directo al DOM. */
+.leaflet-control-zoom {
+  border: 1px solid rgba(230, 220, 200, 0.15) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+.leaflet-control-zoom a {
+  background-color: #14120f !important;
+  color: #e8dfd0 !important;
+  border-color: rgba(230, 220, 200, 0.1) !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #1f1c17 !important;
+  color: #c9a962 !important;
+}
+.leaflet-control-attribution {
+  background-color: rgba(10, 10, 10, 0.7) !important;
+  color: rgba(230, 220, 200, 0.5) !important;
+  backdrop-filter: blur(6px);
+}
+.leaflet-control-attribution a {
+  color: rgba(201, 169, 98, 0.8) !important;
+}
+.leaflet-popup-content-wrapper {
+  background-color: #14120f !important;
+  color: #e8dfd0 !important;
+  border: 1px solid rgba(230, 220, 200, 0.1);
+}
+.leaflet-popup-tip {
+  background-color: #14120f !important;
+}

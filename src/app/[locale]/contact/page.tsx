@@ -100,6 +100,14 @@ function IconPin({ className }: { className?: string }) {
   )
 }
 
+function IconArrow({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M7 17L17 7M7 7h10v10" />
+    </svg>
+  )
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function ContactPage() {
@@ -131,9 +139,11 @@ export default function ContactPage() {
         <RevealBlock>
           <p className="eyebrow mb-6">{t(CONTENT.eyebrow)}</p>
 
-          <h1 className="heading-display mb-6 text-[clamp(2.4rem,5vw,5rem)] text-cream">
+          <h1 className="heading-display mb-8 text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] text-cream">
             {CONTENT.title[lang]}
           </h1>
+
+          <div className="mb-8 h-px w-16 bg-gold" aria-hidden="true" />
 
           <p className="body-copy max-w-md text-base leading-relaxed">
             {t(CONTENT.sub)}
@@ -146,30 +156,33 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Contact Cards */}
           <RevealBlock className="flex flex-col gap-4">
-            {/* WhatsApp */}
+            {/* WhatsApp — CTA principal, destacado */}
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary inline-flex w-full items-center justify-center gap-3 py-4 text-sm"
+              className="group relative flex items-center gap-4 overflow-hidden rounded-sm2 border border-gold/30 bg-gradient-to-br from-gold/[0.08] to-transparent px-5 py-3.5 transition-all duration-400 hover:-translate-y-0.5 hover:border-gold/50"
             >
-              <IconWhatsApp className="h-4 w-4" />
-              {t(CONTENT.whatsapp)}
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-beige text-carbon">
+                <IconWhatsApp className="h-4 w-4" />
+              </div>
+
+              <p className="flex-1 font-serif text-base font-light text-cream">
+                {t(CONTENT.whatsapp)}
+              </p>
+
+              <IconArrow className="h-4 w-4 shrink-0 stroke-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
             </a>
 
             {/* Ubicación */}
-            <div className="flex items-center gap-4 rounded-sm2 border border-beige/[0.08] bg-carbon px-5 py-4">
-              <IconPin className="h-4 w-4 shrink-0 stroke-current text-beige" />
-
-              <div>
-                <p className="mb-0.5 font-sans text-[10px] uppercase tracking-widest2 text-muted">
-                  {t(CONTENT.location)}
-                </p>
-
-                <p className="font-sans text-sm text-cream/80">
-                  {t(CONTENT.locationVal)}
-                </p>
+            <div className="card-dark flex items-center gap-4 px-5 py-3.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-carbon-2 text-beige">
+                <IconPin className="h-4 w-4 stroke-current" />
               </div>
+
+              <p className="font-serif text-base font-light text-cream">
+                {t(CONTENT.locationVal)}
+              </p>
             </div>
 
             {/* Instagram */}
@@ -177,37 +190,33 @@ export default function ContactPage() {
               href={instagramHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-sm2 border border-beige/[0.08] bg-carbon px-5 py-4 transition-all duration-300 hover:border-beige/25 hover:bg-carbon-2"
+              className="card-dark group flex items-center gap-4 px-5 py-3.5 hover:-translate-y-0.5"
             >
-              <IconInstagram className="h-4 w-4 shrink-0 stroke-current text-cream/50 transition-colors duration-300 group-hover:text-beige" />
-
-              <div>
-                <p className="mb-0.5 font-sans text-[10px] uppercase tracking-widest2 text-muted">
-                  {t(CONTENT.instagram)}
-                </p>
-
-                <p className="font-sans text-sm text-cream/60 transition-colors duration-300 group-hover:text-cream/90">
-                  {instagramHandle}
-                </p>
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-carbon-2 text-cream/60 transition-colors duration-300 group-hover:text-gold">
+                <IconInstagram className="h-4 w-4 stroke-current" />
               </div>
+
+              <p className="flex-1 font-serif text-base font-light text-cream">
+                {instagramHandle}
+              </p>
+
+              <IconArrow className="h-4 w-4 shrink-0 stroke-cream/40 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 group-hover:stroke-gold" />
             </a>
 
             {/* Email */}
             <a
               href={emailHref}
-              className="group flex items-center gap-4 rounded-sm2 border border-beige/[0.08] bg-carbon px-5 py-4 transition-all duration-300 hover:border-beige/25 hover:bg-carbon-2"
+              className="card-dark group flex items-center gap-4 px-5 py-3.5 hover:-translate-y-0.5"
             >
-              <IconMail className="h-4 w-4 shrink-0 stroke-current text-cream/50 transition-colors duration-300 group-hover:text-beige" />
-
-              <div>
-                <p className="mb-0.5 font-sans text-[10px] uppercase tracking-widest2 text-muted">
-                  {t(CONTENT.email)}
-                </p>
-
-                <p className="font-sans text-sm text-cream/60 transition-colors duration-300 group-hover:text-cream/90">
-                  {emailHandle}
-                </p>
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-carbon-2 text-cream/60 transition-colors duration-300 group-hover:text-gold">
+                <IconMail className="h-4 w-4 stroke-current" />
               </div>
+
+              <p className="flex-1 font-serif text-base font-light text-cream">
+                {emailHandle}
+              </p>
+
+              <IconArrow className="h-4 w-4 shrink-0 stroke-cream/40 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 group-hover:stroke-gold" />
             </a>
           </RevealBlock>
 

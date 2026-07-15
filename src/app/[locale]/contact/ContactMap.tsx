@@ -35,12 +35,12 @@ export default function ContactMap() {
       zoom={14}
       scrollWheelZoom={false}
       className="h-full w-full"
-      style={{ background: '#111' }}
+      style={{ background: '#e8e6e1' }}
     >
-      {/* CartoDB Dark Matter — tiles oscuros, sin API key */}
+      {/* CartoDB Positron — tiles claros, sin API key */}
       <TileLayer
         attribution='&copy; <a href="https://carto.com/" target="_blank" rel="noopener noreferrer">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
       />
       <MapResizer />
       <Marker position={CUSCO} icon={markerIcon}>

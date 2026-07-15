@@ -53,7 +53,7 @@ export function PortfolioClient({ projects, categories }: Props) {
   return (
     <>
       {/* Header + Filters en una sola línea */}
-      <div className="section-container mb-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-beige/[0.08] pb-6 pt-8">
+      <div className="section-container relative z-30 mb-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-beige/[0.08] pb-6 pt-8">
         <RevealBlock className="flex w-full flex-wrap items-center gap-x-8 gap-y-3">
           <p className="eyebrow shrink-0">{t(CONTENT.eyebrow)}</p>
 
