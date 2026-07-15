@@ -1,0 +1,33 @@
+{
+  "a11y": {
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "image": "Image {n}",
+    "mainNav": "Main navigation",
+    "socialLinks": "Social links",
+    "langSelector": "Language selector"
+  },
+  "metadata": {
+    "portfolio": {
+      "title": "Portfolio",
+      "description": "Full collection of photography projects."
+    },
+    "services": {
+      "title": "Services",
+      "description": "Professional photography services: weddings, fashion, portraits and more."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Stories, notes and lessons from behind the camera."
+    },
+    "videos": {
+      "title": "Videos",
+      "description": "Videos and moments in motion from the studio's work."
+    },
+    "about": {
+      "title": "About",
+      "description": "The story and vision behind Eikhonphoto Photography."
+    }
+  }
+}
