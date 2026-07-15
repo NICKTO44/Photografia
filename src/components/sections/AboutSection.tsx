@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { RevealBlock } from '@/components/ui/RevealBlock'
 import { useLang } from '@/hooks/useLang'
+import { Link } from '@/i18n/navigation'
 
 const CONTENT = {
   eyebrow: { es: 'Sobre el Artista', en: 'About the Artist' },
@@ -112,7 +113,7 @@ export function AboutSection({ photographerPhoto }: Props) {
               ))}
             </div>
 
-            <a href="/about" className="btn-ghost">{t(CONTENT.cta)}</a>
+            <Link href="/about" className="btn-ghost">{t(CONTENT.cta)}</Link>
           </RevealBlock>
         </div>
 
